@@ -1,0 +1,19 @@
+# Sitenin bütün kişisel bilgileri burada.
+ad = "Hasan Can Turunç"
+adres = "https://hasancanturunc.com"
+tanitim = "Araştırmalarım ve üzerine düşündüğüm konular hakkında yazıyorum."
+aciklama = "Hasan Can Turunç'un kişisel sitesi ve yazıları."
+
+# Profil adreslerini tırnakların içine yapıştırın.
+# Boş kalan bağlantı önizlemede "eklenecek" diye görünür, yayında hiç görünmez.
+[[baglantilar]]
+ad = "ResearchGate"
+url = "https://www.researchgate.net/profile/Hasan-Turunc-2"
+
+[[baglantilar]]
+ad = "LinkedIn"
+url = "https://www.linkedin.com/in/hasan-can-turunc/"
+
+[[baglantilar]]
+ad = "GitHub"
+url = "https://github.com/thmodeller"

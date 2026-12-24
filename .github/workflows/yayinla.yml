@@ -1,0 +1,29 @@
+name: Siteyi yayınla
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r gereksinimler.txt
+      - run: python blog.py derle
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: cikti
+      - id: yayin
+        uses: actions/deploy-pages@v4

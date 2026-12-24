@@ -1,0 +1,12 @@
+{% extends "temel.html" %}
+{% import "parcalar.html" as p %}
+{% block icerik %}
+<h1 class="sayfa-baslik">{{ hakkimda.baslik }}</h1>
+<div class="satir">
+  <div class="etiket">
+    {{ p.profiller(site) }}
+    {% if hakkimda.taslak %}<span class="taslak">Taslak</span>{% endif %}
+  </div>
+  <div class="metin">{{ hakkimda.html | safe }}</div>
+</div>
+{% endblock %}

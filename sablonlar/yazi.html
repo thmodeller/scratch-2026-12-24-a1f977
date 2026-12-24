@@ -1,0 +1,20 @@
+{% extends "temel.html" %}
+{% block icerik %}
+<article>
+  <h1 class="sayfa-baslik">{{ yazi.baslik }}</h1>
+  <div class="satir">
+    <div class="etiket">
+      <time datetime="{{ yazi.tarih }}">{{ yazi.tarih | tarih }}</time>
+      <span>{{ yazi.dakika }} dk okuma</span>
+      {% if yazi.taslak %}<span class="taslak">Taslak</span>{% endif %}
+    </div>
+    <div class="metin">{{ yazi.html | safe }}</div>
+  </div>
+</article>
+{% if yeni or eski %}
+<nav class="komsu" aria-label="Diğer yazılar">
+  {% if eski %}<a href="{{ eski.yol }}"><small>Önceki yazı</small>{{ eski.baslik }}</a>{% endif %}
+  {% if yeni %}<a class="sag" href="{{ yeni.yol }}"><small>Sonraki yazı</small>{{ yeni.baslik }}</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% set tam_baslik = (baslik ~ " · " ~ site.ad) if baslik else site.ad %}
+{% set ozet = (yazi.ozet if yazi and yazi.ozet else site.aciklama) %}
+<title>{{ tam_baslik }}</title>
+<meta name="description" content="{{ ozet }}">
+<link rel="canonical" href="{{ site.adres }}{{ yol }}">
+<meta property="og:title" content="{{ baslik or site.ad }}">
+<meta property="og:description" content="{{ ozet }}">
+<meta property="og:type" content="{{ 'article' if yazi else 'website' }}">
+<meta property="og:url" content="{{ site.adres }}{{ yol }}">
+<meta property="og:locale" content="tr_TR">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/ikon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="{{ site.ad }}" href="/rss.xml">
+<link rel="stylesheet" href="/stil.css">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <a class="ad" href="/">{{ site.ad }}</a>
+  <nav aria-label="Ana menü">
+    <a href="/yazilar/"{% if yol.startswith('/yazilar/') %} aria-current="page"{% endif %}>Yazılar</a>
+    {% if hakkimda %}
+    <a href="/hakkimda/"{% if yol == '/hakkimda/' %} aria-current="page"{% endif %}>Hakkımda</a>
+    {% endif %}
+  </nav>
+</header>
+<main id="icerik">
+{% block icerik %}{% endblock %}
+</main>
+<footer class="alt">
+  <span>© {{ yil }} {{ site.ad }}</span>
+  <a href="/rss.xml">RSS</a>
+</footer>
+</body>
+</html>

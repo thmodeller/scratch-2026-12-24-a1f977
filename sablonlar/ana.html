@@ -1,0 +1,19 @@
+{% extends "temel.html" %}
+{% import "parcalar.html" as p %}
+{% block icerik %}
+<section class="giris">
+  <h1>{{ site.tanitim }}</h1>
+  {{ p.profiller(site) }}
+</section>
+<section class="satir">
+  <h2 class="etiket">Son yazılar</h2>
+  <div>
+    {% if yazilar %}
+    {{ p.liste(yazilar[:6]) }}
+    {% if yazilar | length > 6 %}<p><a class="devam" href="/yazilar/">Tüm yazılar</a></p>{% endif %}
+    {% else %}
+    <p class="bos">İlk yazı yakında burada olacak.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

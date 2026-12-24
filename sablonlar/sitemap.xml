@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>{{ site.adres }}/</loc></url>
+<url><loc>{{ site.adres }}/yazilar/</loc></url>
+{% if hakkimda %}
+<url><loc>{{ site.adres }}/hakkimda/</loc></url>
+{% endif %}
+{% for y in yazilar %}
+<url><loc>{{ site.adres }}{{ y.yol }}</loc><lastmod>{{ y.tarih }}</lastmod></url>
+{% endfor %}
+</urlset>
