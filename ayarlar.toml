@@ -1,8 +1,26 @@
 # Sitenin bütün kişisel bilgileri burada.
-ad = "Hasan Can Turunç"
+ad = "Hasan Can Turunc"
 adres = "https://hasancanturunc.com"
-tanitim = "Araştırmalarım ve üzerine düşündüğüm konular hakkında yazıyorum."
-aciklama = "Hasan Can Turunç'un kişisel sitesi ve yazıları."
+tanitim = "Writing on energy, politics and culture."
+kisa_bio = "I am a PhD candidate at TU Bergakademie Freiberg, where I model deep geothermal systems."
+aciklama = "Essays and notes by Hasan Can Turunc on energy, politics and culture."
+alt_not = "Views are my own."
+
+# Yazı bölümleri. "kod" yazıların başındaki "kategori" satırında kullanılır.
+[[kategoriler]]
+kod = "energy"
+ad = "Energy"
+aciklama = "Geothermal, other renewables and hydrocarbon extraction: technical notes, debates and paper summaries."
+
+[[kategoriler]]
+kod = "politics"
+ad = "Politics"
+aciklama = "Commentary on political questions of every kind."
+
+[[kategoriler]]
+kod = "culture"
+ad = "Culture"
+aciklama = "Books, film, music and the arts."
 
 # Profil adreslerini tırnakların içine yapıştırın.
 # Boş kalan bağlantı önizlemede "eklenecek" diye görünür, yayında hiç görünmez.

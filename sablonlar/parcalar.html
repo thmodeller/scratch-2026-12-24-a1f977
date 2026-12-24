@@ -2,18 +2,19 @@
 {% if site.baglantilar %}
 <ul class="profiller">
   {% for b in site.baglantilar %}
-  <li>{% if b.url %}<a href="{{ b.url }}" rel="me noopener">{{ b.ad }}<span aria-hidden="true"> ↗</span></a>{% else %}<span class="eksik">{{ b.ad }} (eklenecek)</span>{% endif %}</li>
+  <li>{% if b.url %}<a href="{{ b.url }}" rel="me noopener">{{ b.ad }}<span aria-hidden="true"> ↗</span></a>{% else %}<span class="eksik">{{ b.ad }} (to be added)</span>{% endif %}</li>
   {% endfor %}
 </ul>
 {% endif %}
 {% endmacro %}
 
-{% macro liste(yazilar) %}
+{% macro liste(yazilar, bolum=True) %}
 <ul class="liste">
   {% for y in yazilar %}
   <li>
     <a href="{{ y.yol }}">
-      <span class="liste-baslik">{{ y.baslik }}{% if y.taslak %} <span class="taslak">Taslak</span>{% endif %}</span>
+      <span class="liste-baslik">{{ y.baslik }}{% if y.taslak %} <span class="taslak">Draft</span>{% endif %}</span>
+      {% if bolum %}<span class="liste-bolum k-{{ y.kategori.kod }}">{{ y.kategori.ad }}</span>{% endif %}
       <time datetime="{{ y.tarih }}">{{ y.tarih | tarih(False) }}</time>
       {% if y.ozet %}<span class="liste-ozet">{{ y.ozet }}</span>{% endif %}
     </a>

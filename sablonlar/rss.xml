@@ -4,12 +4,13 @@
 <title>{{ site.ad }}</title>
 <link>{{ site.adres }}/</link>
 <description>{{ site.aciklama }}</description>
-<language>tr</language>
+<language>en</language>
 {% for y in yazilar %}
 <item>
 <title>{{ y.baslik }}</title>
 <link>{{ site.adres }}{{ y.yol }}</link>
 <guid>{{ site.adres }}{{ y.yol }}</guid>
+<category>{{ y.kategori.ad }}</category>
 <pubDate>{{ y.tarih | rss_tarih }}</pubDate>
 <description>{{ y.html }}</description>
 </item>

@@ -1,13 +1,14 @@
 {% extends "temel.html" %}
 {% import "parcalar.html" as p %}
 {% block icerik %}
-<h1 class="sayfa-baslik">Yazılar</h1>
-{% for grup in yazilar | groupby("tarih.year") | reverse %}
+<h1 class="sayfa-baslik">{{ baslik }}</h1>
+{% if kategori %}<p class="bolum-aciklama">{{ kategori.aciklama }}</p>{% endif %}
+{% for grup in secili | groupby("tarih.year") | reverse %}
 <section class="satir">
   <h2 class="etiket">{{ grup.grouper }}</h2>
-  <div>{{ p.liste(grup.list) }}</div>
+  <div>{{ p.liste(grup.list, not kategori) }}</div>
 </section>
 {% else %}
-<p class="bos">İlk yazı yakında burada olacak.</p>
+<p class="bos">The first post is on its way.</p>
 {% endfor %}
 {% endblock %}

@@ -3,16 +3,22 @@
 {% block icerik %}
 <section class="giris">
   <h1>{{ site.tanitim }}</h1>
+  <p class="kisa-bio">{{ site.kisa_bio }}</p>
   {{ p.profiller(site) }}
 </section>
+<div class="bolumler">
+  {% for k in site.kategoriler %}
+  <a class="k-{{ k.kod }}" href="/{{ k.kod }}/"><h2>{{ k.ad }}</h2><p>{{ k.aciklama }}</p></a>
+  {% endfor %}
+</div>
 <section class="satir">
-  <h2 class="etiket">Son yazılar</h2>
+  <h2 class="etiket">Latest</h2>
   <div>
     {% if yazilar %}
     {{ p.liste(yazilar[:6]) }}
-    {% if yazilar | length > 6 %}<p><a class="devam" href="/yazilar/">Tüm yazılar</a></p>{% endif %}
+    {% if yazilar | length > 6 %}<p><a class="devam" href="/writing/">All writing</a></p>{% endif %}
     {% else %}
-    <p class="bos">İlk yazı yakında burada olacak.</p>
+    <p class="bos">The first post is on its way.</p>
     {% endif %}
   </div>
 </section>

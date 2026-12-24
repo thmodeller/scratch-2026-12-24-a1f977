@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Küçük blog üreticisi.
 
-  python3 blog.py yeni "Yazının başlığı"   yeni taslak yazı açar
+  python3 blog.py yeni energy "Post title"  yeni taslak açar (energy, politics, culture)
   python3 blog.py onizle                   http://localhost:4321 (taslaklar dahil)
   python3 blog.py derle                    yayın sürümünü cikti/ klasörüne yazar
 """
@@ -22,7 +22,7 @@ KOK = Path(__file__).resolve().parent
 YAZILAR = KOK / "icerik" / "yazilar"
 CIKTI = KOK / "cikti"
 PORT = 4321
-AYLAR = ("Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık").split()
+AYLAR = ("January February March April May June July August September October November December").split()
 
 
 def slug_yap(metin):
@@ -55,7 +55,7 @@ def oku(dosya):
     return bilgi
 
 
-def yazilari_oku(taslaklar):
+def yazilari_oku(taslaklar, kategoriler):
     yazilar = []
     for dosya in YAZILAR.glob("*.md"):
         y = oku(dosya)
@@ -66,7 +66,10 @@ def yazilari_oku(taslaklar):
         except ValueError:
             sys.exit(f"HATA: {dosya.name} tarihi YYYY-AA-GG biçiminde olmalı.")
         y["slug"] = slug_yap(re.sub(r"^\d{4}-\d\d-\d\d-", "", dosya.stem))
-        y["yol"] = f"/yazilar/{y['slug']}/"
+        if y.get("kategori") not in kategoriler:
+            sys.exit(f"HATA: {dosya.name} kategorisi şunlardan biri olmalı: {', '.join(kategoriler)}")
+        y["kategori"] = kategoriler[y["kategori"]]
+        y["yol"] = f"/{y['kategori']['kod']}/{y['slug']}/"
         yazilar.append(y)
     return sorted(yazilar, key=lambda y: (y["tarih"], y["slug"]), reverse=True)
 
@@ -80,7 +83,8 @@ def derle(taslaklar=False):
                 print(f"UYARI: {b['ad']} adresi boş, sitede görünmeyecek (ayarlar.toml).")
         ayar["baglantilar"] = [b for b in ayar["baglantilar"] if b["url"]]
 
-    yazilar = yazilari_oku(taslaklar)
+    kategoriler = {k["kod"]: k for k in ayar["kategoriler"]}
+    yazilar = yazilari_oku(taslaklar, kategoriler)
     hakkimda = oku(KOK / "icerik" / "hakkimda.md")
     if hakkimda["taslak"] and not taslaklar:
         print("UYARI: Hakkımda sayfası taslak, yayınlanmayacak.")
@@ -104,10 +108,13 @@ def derle(taslaklar=False):
         hedef.write_text(ortam.get_template(sablon).render(yol=yol, **veri), "utf-8")
 
     sayfa("ana.html", "/")
-    sayfa("yazilar.html", "/yazilar/", baslik="Yazılar")
-    sayfa("404.html", "/404.html", baslik="Sayfa bulunamadı")
+    sayfa("yazilar.html", "/writing/", baslik="All writing", secili=yazilar)
+    for k in ayar["kategoriler"]:
+        sayfa("yazilar.html", f"/{k['kod']}/", baslik=k["ad"], kategori=k,
+              secili=[y for y in yazilar if y["kategori"] is k])
+    sayfa("404.html", "/404.html", baslik="Page not found")
     if hakkimda:
-        sayfa("hakkimda.html", "/hakkimda/", baslik=hakkimda["baslik"])
+        sayfa("hakkimda.html", "/about/", baslik=hakkimda["baslik"])
     for i, y in enumerate(yazilar):
         sayfa("yazi.html", y["yol"], baslik=y["baslik"], yazi=y,
               yeni=yazilar[i - 1] if i else None,
@@ -137,12 +144,16 @@ class Onizleme(SimpleHTTPRequestHandler):
         super().end_headers()
 
 
-def yeni(baslik):
+def yeni(kategori, baslik):
+    ayar = tomllib.loads((KOK / "ayarlar.toml").read_text("utf-8"))
+    kodlar = [k["kod"] for k in ayar["kategoriler"]]
+    if kategori not in kodlar:
+        sys.exit(f"HATA: bölüm şunlardan biri olmalı: {', '.join(kodlar)}")
     bugun = date.today().isoformat()
     dosya = YAZILAR / f"{bugun}-{slug_yap(baslik)}.md"
     if dosya.exists():
         sys.exit(f"Bu yazı zaten var: {dosya}")
-    dosya.write_text(f"---\nbaslik: {baslik}\ntarih: {bugun}\nozet: \ntaslak: evet\n---\n\n", "utf-8")
+    dosya.write_text(f"---\nbaslik: {baslik}\nkategori: {kategori}\ntarih: {bugun}\nozet: \ntaslak: evet\n---\n\n", "utf-8")
     print(f"Oluşturuldu: {dosya.relative_to(KOK)}")
 
 
@@ -154,7 +165,7 @@ if __name__ == "__main__":
         derle(taslaklar=True)
         print(f"Önizleme: http://localhost:{PORT}  (durdurmak için Ctrl+C)", flush=True)
         ThreadingHTTPServer(("127.0.0.1", PORT), partial(Onizleme, directory=str(CIKTI))).serve_forever()
-    elif len(komut) == 2 and komut[0] == "yeni":
-        yeni(komut[1])
+    elif len(komut) == 3 and komut[0] == "yeni":
+        yeni(komut[1], komut[2])
     else:
         sys.exit(__doc__)

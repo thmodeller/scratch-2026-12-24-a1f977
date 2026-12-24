@@ -4,17 +4,18 @@
   <h1 class="sayfa-baslik">{{ yazi.baslik }}</h1>
   <div class="satir">
     <div class="etiket">
+      <a class="bolum k-{{ yazi.kategori.kod }}" href="/{{ yazi.kategori.kod }}/">{{ yazi.kategori.ad }}</a>
       <time datetime="{{ yazi.tarih }}">{{ yazi.tarih | tarih }}</time>
-      <span>{{ yazi.dakika }} dk okuma</span>
-      {% if yazi.taslak %}<span class="taslak">Taslak</span>{% endif %}
+      <span>{{ yazi.dakika }} min read</span>
+      {% if yazi.taslak %}<span class="taslak">Draft</span>{% endif %}
     </div>
     <div class="metin">{{ yazi.html | safe }}</div>
   </div>
 </article>
 {% if yeni or eski %}
-<nav class="komsu" aria-label="Diğer yazılar">
-  {% if eski %}<a href="{{ eski.yol }}"><small>Önceki yazı</small>{{ eski.baslik }}</a>{% endif %}
-  {% if yeni %}<a class="sag" href="{{ yeni.yol }}"><small>Sonraki yazı</small>{{ yeni.baslik }}</a>{% endif %}
+<nav class="komsu" aria-label="More posts">
+  {% if eski %}<a href="{{ eski.yol }}"><small>Previous</small>{{ eski.baslik }}</a>{% endif %}
+  {% if yeni %}<a class="sag" href="{{ yeni.yol }}"><small>Next</small>{{ yeni.baslik }}</a>{% endif %}
 </nav>
 {% endif %}
 {% endblock %}

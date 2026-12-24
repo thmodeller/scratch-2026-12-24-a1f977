@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>{{ site.adres }}/</loc></url>
-<url><loc>{{ site.adres }}/yazilar/</loc></url>
+<url><loc>{{ site.adres }}/writing/</loc></url>
+{% for k in site.kategoriler %}
+<url><loc>{{ site.adres }}/{{ k.kod }}/</loc></url>
+{% endfor %}
 {% if hakkimda %}
-<url><loc>{{ site.adres }}/hakkimda/</loc></url>
+<url><loc>{{ site.adres }}/about/</loc></url>
 {% endif %}
 {% for y in yazilar %}
 <url><loc>{{ site.adres }}{{ y.yol }}</loc><lastmod>{{ y.tarih }}</lastmod></url>
