@@ -3,7 +3,9 @@
 {% block icerik %}
 <section class="giris">
   <h1>{{ site.tanitim }}</h1>
+  {% if site.kisa_bio %}
   <p class="kisa-bio">{{ site.kisa_bio }}</p>
+  {% endif %}
   {{ p.profiller(site) }}
 </section>
 <div class="bolumler">
